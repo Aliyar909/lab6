@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Курсы</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>Курсы</h1>
+        <nav>
+            <a th:href="@{/requests}">Заявки</a>
+            <a th:href="@{/courses}">Курсы</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${courses}">
+                <td th:text="${c.id}">1</td>
+                <td th:text="${c.name}">Java</td>
+                <td th:text="${c.description}">Описание</td>
+                <td th:text="${c.price}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

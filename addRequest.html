@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить заявку</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>Добавить заявку</h1>
+        <nav>
+            <a th:href="@{/requests}">← Назад к списку</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <form class="card form" th:action="@{/requests}" method="post">
+        <div class="row">
+            <label>ФИО
+                <input required name="fullName" placeholder="Иванов Иван Иванович">
+            </label>
+            <label>Телефон
+                <input required name="phone" placeholder="+7 777 000 00 00">
+            </label>
+        </div>
+
+        <label>Комментарий
+            <textarea name="comment" rows="3" placeholder="Ваш комментарий"></textarea>
+        </label>
+
+        <div class="row">
+            <label>Курс
+                <select name="courseId" required>
+                    <option value="" disabled selected>Выберите курс…</option>
+                    <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+            </label>
+
+            <label>Операторы (можно выбрать несколько)
+                <select name="operatorIds" multiple size="5">
+                    <option th:each="o : ${operators}" th:value="${o.id}"
+                            th:text="${o.firstName + ' ' + o.lastName}"></option>
+                </select>
+            </label>
+        </div>
+
+        <div class="row right">
+            <a class="btn ghost" th:href="@{/requests}">Отмена</a>
+            <button class="btn" type="submit">Сохранить</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

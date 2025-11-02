@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Назначить операторов</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>Назначить операторов</h1>
+        <nav>
+            <a th:href="@{/requests}">← Назад к заявкам</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="card">
+        <h3>Заявка #<span th:text="${request.id}">0</span> — <span th:text="${request.fullName}">ФИО</span></h3>
+        <p><b>Телефон:</b> <span th:text="${request.phone}">+7…</span></p>
+        <p><b>Курс:</b> <span th:text="${request.course != null ? request.course.name : '—'}">—</span></p>
+    </div>
+
+    <form class="card form"
+          th:action="@{'/requests/' + ${request.id} + '/assign'}"
+          method="post">
+        <label>Выберите операторов
+            <select name="operatorIds" multiple size="6">
+                <option th:each="o : ${operators}" th:value="${o.id}"
+                        th:text="${o.firstName} + ' ' + ${o.lastName}">Оператор</option>
+            </select>
+        </label>
+
+        <div class="row right">
+            <a class="btn ghost" th:href="@{/requests}">Отмена</a>
+            <button class="btn" type="submit">Назначить</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

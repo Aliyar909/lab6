@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявки</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>Заявки</h1>
+        <nav>
+            <a th:href="@{/requests}" class="active">Заявки</a>
+            <a th:href="@{/requests/add}" class="btn">+ Добавить</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <form class="card row gap" th:action="@{/requests}" method="get">
+        <input type="text" name="q" th:value="${param.q}"
+               placeholder="Поиск по ФИО, телефону или комментарию">
+        <button class="btn" type="submit">Найти</button>
+        <a class="btn ghost" th:href="@{/requests}">Сбросить</a>
+    </form>
+
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>Телефон</th>
+                <th>Курс</th>
+                <th>Операторы</th>
+                <th>Комментарий</th>
+                <th>Статус</th>
+                <th>Создано</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${requests}">
+                <td th:text="${r.id}">1</td>
+                <td th:text="${r.fullName}">Имя</td>
+                <td th:text="${r.phone}">+7…</td>
+                <td th:text="${r.course != null ? r.course.name : '—'}">Курс</td>
+                <td>
+          <span th:each="op : ${r.operators}"
+                th:text="${op.firstName + ' ' + op.lastName}"
+                class="tag">Оператор</span>
+                    <span th:if="${#lists.isEmpty(r.operators)}">—</span>
+                </td>
+                <td th:text="${r.comment}">Комментарий</td>
+                <td>
+          <span th:classappend="${r.handled} ? 'status ok' : 'status warn'"
+                th:text="${r.handled} ? 'Обработано' : 'Новая'">Новая</span>
+                </td>
+                <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">—</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
